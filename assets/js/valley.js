@@ -1,7 +1,8 @@
 /*
  * The homepage valley: a small pixel-art scene drawn on a low-resolution canvas.
  * Day in the light theme, night in the dark theme. Everything is drawn in code,
- * so there are no image files to load.
+ * so there are no image files to load. valley-game.js adds the visitor who can walk
+ * around in it, through the `scene` object below.
  */
 (() => {
   const host = document.querySelector(".valley");
@@ -33,6 +34,9 @@
       roof: ["#a8493f", "#c96350"],
       window: "#7fb7d0",
       wood: ["#7d583f", "#a37a55"],
+      shop: ["#8a6246", "#b98a5e", "#cfa274"],
+      shopRoof: ["#2f6475", "#438294"],
+      shopInside: "#4a3428",
       smoke: "255,255,255",
     },
     dark: {
@@ -52,6 +56,9 @@
       roof: ["#3b2c50", "#533c63"],
       window: "#ffd27a",
       wood: ["#2b2a44", "#3f3b57"],
+      shop: ["#34304f", "#4a4468", "#5a5379"],
+      shopRoof: ["#1f3350", "#2c4767"],
+      shopInside: "#e0a95c",
       smoke: "150,158,205",
     },
   };
@@ -74,7 +81,9 @@
   let timer = null;
   let visible = true;
   let tick = 0;
+  let ridge = [];
   let flowers = [];
+  const scene = { playing: false };
   try {
     flowers = JSON.parse(localStorage.getItem(STORE)) || [];
   } catch (e) {
@@ -151,15 +160,28 @@
 
   /* ---------- the land ---------- */
 
-  const groundTop = (x) => {
-    const u = x / W;
-    const left = 17 * Math.exp(-Math.pow((u - 0.1) / 0.17, 2));
-    const right = 15 * Math.exp(-Math.pow((u - 0.94) / 0.15, 2));
-    const raw = 84 - left - right + smooth(x / 14, 5) * 2.4;
-    /* level a little yard for the cottage */
-    const yard = Math.max(0, Math.min(1, 2.2 - Math.abs(x - Math.round(W * 0.1) - 2) / 12));
-    return Math.round(raw * (1 - yard) + 68 * yard);
+  const surveyRidge = () => {
+    const raw = (x) => {
+      const u = x / W;
+      const left = 17 * Math.exp(-Math.pow((u - 0.1) / 0.17, 2));
+      const right = 15 * Math.exp(-Math.pow((u - 0.94) / 0.15, 2));
+      return 84 - left - right + smooth(x / 14, 5) * 2.4;
+    };
+    /* level a little yard for the cottage and one for the workshop */
+    const yards = [
+      [houseX() + 15, 68],
+      [shopX() + 16, Math.round(raw(shopX() + 16))],
+    ];
+    ridge = Array.from({ length: W }, (_, x) =>
+      Math.round(
+        yards.reduce((y, [middle, level]) => {
+          const flat = Math.max(0, Math.min(1, (30 - Math.abs(x - middle)) / 12));
+          return y * (1 - flat) + level * flat;
+        }, raw(x))
+      )
+    );
   };
+  const groundTop = (x) => ridge[Math.max(0, Math.min(W - 1, Math.round(x)))];
 
   const buildSky = (t) => {
     const [c, g] = layer(W, H);
@@ -229,26 +251,48 @@
 
     /* cottage */
     const h = houseAt();
-    px(g, h.x, h.y - 10, 20, 11, t.wall);
-    px(g, h.x + 13, h.y - 10, 7, 11, t.wallShade);
-    px(g, h.x + 15, h.y - 21, 3, 7, t.wood[0]);
-    for (let i = 0; i < 9; i++) {
-      px(g, h.x - 3 + i, h.y - 11 - i, 26 - i * 2, 1, i % 3 === 0 ? t.roof[0] : t.roof[1]);
+    px(g, h.x, h.y - 15, 30, 16, t.wall);
+    px(g, h.x + 21, h.y - 15, 9, 16, t.wallShade);
+    px(g, h.x + 23, h.y - 32, 4, 10, t.wood[0]);
+    for (let i = 0; i < 12; i++) {
+      px(g, h.x - 4 + i, h.y - 16 - i, 38 - i * 2, 1, i % 3 === 0 ? t.roof[0] : t.roof[1]);
     }
-    px(g, h.x + 3, h.y - 7, 4, 4, t.wood[0]);
-    px(g, h.x + 4, h.y - 6, 2, 2, t.window);
-    px(g, h.x + 9, h.y - 6, 4, 7, t.wood[0]);
-    px(g, h.x + 12, h.y - 3, 1, 1, t.window);
-    px(g, h.x + 15, h.y - 7, 4, 4, t.wood[0]);
-    px(g, h.x + 16, h.y - 6, 2, 2, t.window);
+    [h.x + 3, h.x + 22].forEach((wx) => {
+      px(g, wx, h.y - 11, 6, 6, t.wood[0]);
+      px(g, wx + 1, h.y - 10, 4, 4, t.window);
+      px(g, wx + 1, h.y - 8, 4, 1, t.wood[1]);
+    });
+    px(g, h.x + 11, h.y - 12, 8, 13, t.wood[0]);
+    px(g, h.x + 12, h.y - 11, 6, 12, t.wood[1]);
+    px(g, h.x + 16, h.y - 5, 1, 1, t.window);
 
-    /* fence */
-    for (let i = 0; i < 5; i++) {
-      const fx = h.x + 26 + i * 5;
+    /* fence, as far as there is room for it */
+    const s = shopAt();
+    for (let fx = h.x + 37; fx + 5 < Math.min(s.x - 8, h.x + 62); fx += 5) {
       const fy = groundTop(fx);
       px(g, fx, fy - 4, 1, 5, t.wood[1]);
-      if (i < 4) px(g, fx, fy - 3, 5, 1, t.wood[0]);
+      px(g, fx, fy - 3, 5, 1, t.wood[0]);
     }
+
+    /* workshop */
+    for (let i = 0; i < 32; i++) px(g, s.x + i, s.y - 16, 1, 17, t.shop[i % 4 === 0 ? 0 : i > 21 ? 1 : 2]);
+    for (let i = 0; i < 9; i++) {
+      const inset = i < 5 ? i : 5 + (i - 5) * 3;
+      px(g, s.x - 3 + inset, s.y - 17 - i, 38 - inset * 2, 1, i % 3 === 0 ? t.shopRoof[0] : t.shopRoof[1]);
+    }
+    px(g, s.x + 9, s.y - 12, 14, 13, t.shop[0]);
+    px(g, s.x + 10, s.y - 11, 12, 12, t.shopInside);
+    px(g, s.x + 6, s.y - 11, 4, 12, t.shop[1]);
+    px(g, s.x + 22, s.y - 11, 4, 12, t.shop[1]);
+    px(g, s.x + 6, s.y - 6, 4, 1, t.shop[0]);
+    px(g, s.x + 22, s.y - 6, 4, 1, t.shop[0]);
+    /* a cog over the door */
+    px(g, s.x + 14, s.y - 22, 4, 6, "#f0c463");
+    px(g, s.x + 13, s.y - 21, 6, 4, "#f0c463");
+    px(g, s.x + 15, s.y - 20, 2, 2, t.shopRoof[0]);
+    /* a crate outside */
+    px(g, s.x + 27, s.y - 5, 7, 6, t.shop[0]);
+    px(g, s.x + 28, s.y - 4, 5, 4, t.shop[2]);
 
     /* big tree and two bushes */
     const tr = treeAt();
@@ -287,10 +331,10 @@
     return c;
   };
 
-  const houseAt = () => {
-    const x = Math.round(W * 0.1) - 8;
-    return { x, y: groundTop(x + 10) };
-  };
+  const houseX = () => Math.max(5, Math.round(W * 0.1) - 13);
+  const shopX = () => Math.round(W * (W < 260 ? 0.3 : 0.32));
+  const houseAt = () => ({ x: houseX(), y: groundTop(houseX() + 15) });
+  const shopAt = () => ({ x: shopX(), y: groundTop(shopX() + 16) });
   const treeAt = () => {
     const x = Math.round(W * 0.91);
     return { x, y: groundTop(x) + 2 };
@@ -317,7 +361,6 @@
     ".b.b......",
     ".k.k......",
   ];
-  const CAT = ["o.o....", "ooo...o", "oooo..o", ".ooooo.", ".oooo..", ".o..o.."];
 
   const drawWater = (t, time) => {
     const tall = H - WATER;
@@ -374,6 +417,10 @@
     const t = THEMES[theme];
     const time = tick / 12;
     ctx.clearRect(0, 0, W, H);
+    if (scene.drawRoom && scene.drawRoom(time)) {
+      cutEdge(time);
+      return;
+    }
     ctx.drawImage(art.sky, 0, 0);
 
     if (theme === "dark") {
@@ -444,10 +491,10 @@
       const p = (time * 0.16 + i / 6) % 1;
       ctx.fillStyle = `rgba(${t.smoke},${(0.75 * (1 - p)).toFixed(2)})`;
       const s = 1 + Math.round(p * 3);
-      ctx.fillRect(Math.round(h.x + 16 + p * 9 + Math.sin(p * 7 + i) * 1.5), Math.round(h.y - 23 - p * 20), s, s);
+      ctx.fillRect(Math.round(h.x + 24 + p * 9 + Math.sin(p * 7 + i) * 1.5), Math.round(h.y - 34 - p * 20), s, s);
     }
 
-    /* someone fishing, and their cat */
+    /* someone fishing; valley-game.js draws their cat */
     const d = dockAt();
     const night = theme === "dark";
     const bob = Math.round(Math.sin(time * 1.3) * 0.7);
@@ -461,8 +508,6 @@
       ? { y: "#a8935f", Y: "#8b774f", s: "#b58b86", h: "#2a2440", c: "#5d6ea8", C: "#4b5a90", b: "#2f3560", k: "#1e2142" }
       : { y: "#f0cf7a", Y: "#d9ad55", s: "#c98f68", h: "#3b2a26", c: "#e2725b", C: "#c65b48", b: "#3f5d86", k: "#5a3d2e" };
     sprite(ctx, PERSON, person, d.x - 1, d.y - 10);
-    sprite(ctx, CAT, { o: night ? "#8d86b5" : "#5b5560" }, d.x + 12, d.y - 6);
-    if (Math.sin(time * 0.9) > 0.2) px(ctx, d.x + 19, d.y - 6, 1, 1, night ? "#8d86b5" : "#5b5560");
 
     if (night) {
       /* lantern and window light */
@@ -472,8 +517,9 @@
       const flick = 0.12 + 0.03 * Math.sin(time * 3);
       [
         [lx, d.y - 8, 9],
-        [h.x + 5, h.y - 5, 7],
-        [h.x + 17, h.y - 5, 7],
+        [h.x + 6, h.y - 8, 8],
+        [h.x + 25, h.y - 8, 8],
+        [shopAt().x + 16, shopAt().y - 5, 11],
       ].forEach(([gx, gy, r]) => {
         [r, r * 0.6].forEach((q) => {
           ctx.fillStyle = `rgba(255,200,110,${flick.toFixed(3)})`;
@@ -503,11 +549,15 @@
       px(ctx, x + 2, y - 1, 1, 2, t.ground[3]);
       px(ctx, x + sway, y - 3, 1, 1, t.ground[3]);
     }
+    /* flowers, the visitor and the cat, farthest first */
+    const standing = flowers.map((f) => [f.y, () => drawFlower(f, time)]);
     for (let i = 0; i < W / 16; i++) {
       const x = hash(i + 40);
-      drawFlower({ x, y: groundTop(x * W) + 5 + Math.floor(hash(i + 60) * 9), k: Math.floor(hash(i + 80) * 5) }, time);
+      const f = { x, y: groundTop(x * W) + 5 + Math.floor(hash(i + 60) * 9), k: Math.floor(hash(i + 80) * 5) };
+      standing.push([f.y, () => drawFlower(f, time)]);
     }
-    flowers.forEach((f) => drawFlower(f, time));
+    if (scene.actors) standing.push(...scene.actors(time));
+    standing.sort((a, b) => a[0] - b[0]).forEach(([, show]) => show());
 
     /* drifting leaves by day, fireflies by night */
     if (!night) {
@@ -533,8 +583,12 @@
       }
     }
     ctx.globalAlpha = 1;
+    if (scene.drawOver) scene.drawOver(time);
+    cutEdge(time);
+  };
 
-    /* the page itself is the nearest grass: cut blades out of the bottom edge */
+  /* the page itself is the nearest grass: cut blades out of the bottom edge */
+  const cutEdge = (time) => {
     for (let x = 0; x < W; x++) {
       const k = hash(x + 1300);
       const tall = 1 + Math.round(k * k * 6 + smooth(x / 12, 77) * 2);
@@ -556,6 +610,7 @@
     canvas.height = H;
     canvas.style.width = `${W * scale}px`;
     canvas.style.height = `${H * scale}px`;
+    surveyRidge();
     art = { sky: buildSky(t), hills: buildHills(t), land: buildLand(t) };
     const big = Math.min(150, Math.max(84, W * 0.32));
     const dim = theme === "dark" ? 0.8 : 1;
@@ -565,17 +620,21 @@
       { img: makeCloud(big * 0.5, 14, 93, t.cloud), x: 0.93, y: 8, speed: 0.9, alpha: 0.9 * dim },
       { img: makeCloud(big * 0.42, 11, 37, t.cloud), x: 0.3, y: 6, speed: 0.8, alpha: 0.9 * dim },
     ];
+    if (scene.onBuild) scene.onBuild();
     draw();
   };
 
   const play = () => {
     clearInterval(timer);
     timer = null;
-    if (still.matches || !visible || document.hidden) return;
+    if (!visible || document.hidden || (still.matches && !scene.playing)) return;
+    /* the scenery ambles along at 12 frames a second; walking needs more */
+    const fps = scene.playing ? 30 : 12;
     timer = setInterval(() => {
-      tick += 1;
+      if (!still.matches) tick += 12 / fps;
+      if (scene.step) scene.step(1 / fps);
       draw();
-    }, 1000 / 12);
+    }, 1000 / fps);
   };
 
   const plant = (x, y) => {
@@ -590,21 +649,27 @@
     draw();
   };
 
+  const splash = (x, y) => {
+    ripples.push({ x, y, t: tick / 12 });
+    if (!still.matches) fish = { x, y, t: tick / 12 };
+  };
+
   canvas.addEventListener("click", (event) => {
     const box = canvas.getBoundingClientRect();
     const x = Math.floor((event.clientX - box.left) / scale);
     const y = Math.floor((event.clientY - box.top) / scale);
+    if (scene.onClick && scene.onClick(x, y)) return;
     if (y >= groundTop(x)) {
       plant(x, y);
     } else if (y > WATER) {
-      ripples.push({ x, y, t: tick / 12 });
-      if (!still.matches) fish = { x, y, t: tick / 12 };
+      splash(x, y);
     }
   });
 
   const button = host.querySelector(".valley-plant");
   button.hidden = false;
   button.addEventListener("click", () => {
+    if (scene.onPlant && scene.onPlant()) return;
     const x = Math.floor((0.2 + Math.random() * 0.62) * W);
     plant(x, groundTop(x) + 4 + Math.floor(Math.random() * 10));
   });
@@ -622,6 +687,15 @@
     lastWidth = host.clientWidth;
     build();
   });
+  Object.assign(scene, { host, canvas, ctx, H, WATER, px, sprite, layer, dither, hash, still });
+  Object.assign(scene, { groundTop, houseAt, shopAt, dockAt, plant, splash, play, draw });
+  Object.defineProperties(scene, {
+    W: { get: () => W },
+    scale: { get: () => scale },
+    art: { get: () => art },
+    night: { get: () => theme === "dark" },
+  });
+  window.valleyScene = scene;
   build();
   play();
 
