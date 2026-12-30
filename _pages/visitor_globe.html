@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /visitor-globe/
+sitemap: false
+---
+
+<!doctype html>
+<!--
+  The homepage shows this page in a sandboxed iframe. MapMyVisitors draws the visitor dots
+  with eval(), which the site's Content-Security-Policy blocks on normal pages.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Visitor globe</title>
+    <base target="_top" />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+
+      .globe {
+        width: 200px;
+        height: 220px;
+        margin: 24px auto 0; /* room for the label above a dot near the top */
+      }
+
+      /* The widget is see-through by default, so the far side's countries show over the near side's. */
+      .mmvst_map {
+        background: #17486f;
+      }
+
+      .mmvst_map_b {
+        visibility: hidden;
+      }
+
+      .mmvst_ref_top {
+        opacity: 0.35;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="globe">
+      <script id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=qv93XtoEYxRX3i423Cjd6V7Ao5x3bca1PkMsEWQzIS0"></script>
+    </div>
+  </body>
+</html>
