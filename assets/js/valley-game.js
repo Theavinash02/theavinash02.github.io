@@ -51,6 +51,7 @@
   let near = null;
   let room = null;
   let spots = [];
+  let invited = false; /* true once the visitor has taken up the invitation to play */
   const held = new Set();
 
   /* ---------- places ---------- */
@@ -139,6 +140,18 @@
     near = null;
   };
 
+  /* a speech bubble over the character, so people can tell it is theirs to move */
+  const invite = () => {
+    const bubble = document.createElement("button");
+    bubble.type = "button";
+    bubble.className = "valley-invite";
+    bubble.textContent = window.matchMedia("(hover: none)").matches ? "Tap to explore" : "Click to explore";
+    bubble.style.left = `${me.x * scene.scale}px`;
+    bubble.style.top = `${(me.y - 14) * scene.scale}px`;
+    bubble.addEventListener("click", start);
+    labels.replaceChildren(bubble);
+  };
+
   const say = (text) => {
     hint.textContent = text;
   };
@@ -194,6 +207,16 @@
     goal = null;
     card.querySelector(".valley-card-body").replaceChildren(template.content.cloneNode(true));
     card.showModal();
+    placeCard();
+  };
+
+  /* in the middle of the valley, so it doesn't cover the page's own heading */
+  const placeCard = () => {
+    if (!card.open) return;
+    const box = view.getBoundingClientRect();
+    const middle = box.top + (box.height - card.offsetHeight) / 2;
+    const lowest = window.innerHeight - card.offsetHeight - 8;
+    card.style.top = `${Math.max(8, Math.min(lowest, Math.max(box.top + 8, middle)))}px`;
   };
 
   /* ---------- walking ---------- */
@@ -582,6 +605,7 @@
   const start = () => {
     if (scene.playing) return;
     scene.playing = true;
+    invited = true;
     host.classList.add("is-playing");
     walkButton.textContent = "Stop";
     view.tabIndex = 0;
@@ -636,8 +660,10 @@
     lastW = scene.W;
     if (place !== "valley") room = paintRoom(place);
     if (scene.playing && !fade) hang();
+    if (!invited) invite();
   };
   scene.onBuild = settle;
+  window.addEventListener("resize", placeCard);
 
   scene.onClick = (x, y) => {
     const inside = ([left, top, w, h]) => x >= left && x < left + w && y >= top && y < top + h;
