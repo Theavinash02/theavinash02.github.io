@@ -8,11 +8,8 @@ middle_name:
 last_name: P
 contact_note: >
   Email is the best way to reach me.
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
+description: > # the ">" symbol means to ignore newlines until "keywords:"
   Avinash P is a software analyst in fintech who builds machine learning and LLM agent projects and contributes to pgmpy, an open-source library for causal inference.
-footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: Avinash P, machine learning, causal inference, pgmpy, LLM agents, time series, Python # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🌱 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)

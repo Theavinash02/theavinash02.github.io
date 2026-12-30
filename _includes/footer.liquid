@@ -1,0 +1,7 @@
+{% comment %} The dates are the day the site was last published. {% endcomment %}
+<footer class="sticky-bottom mt-5" role="contentinfo">
+  <div class="container">
+    &copy; {{ site.time | date: '%Y' }}
+    {{ site.first_name }} &middot; Last updated {{ site.time | date: '%B %Y' }}
+  </div>
+</footer>
