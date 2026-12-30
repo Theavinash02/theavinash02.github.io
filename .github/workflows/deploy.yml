@@ -59,6 +59,7 @@ on:
 
 permissions:
   contents: write
+  pages: write # lets the last step request a Pages build
 
 jobs:
   deploy:
@@ -101,8 +102,15 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+          touch _site/.nojekyll # the site is already built, so Pages should serve it as is
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
+      # Pushes made with GITHUB_TOKEN do not trigger a Pages build, so ask for one.
+      - name: Publish to GitHub Pages 🌐
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
