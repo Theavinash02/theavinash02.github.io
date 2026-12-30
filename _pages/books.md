@@ -3,6 +3,7 @@ layout: page
 title: bookshelf
 permalink: /books/
 nav: false # listed in the "more" menu, see dropdown.md
+footer_guy: reading
 ---
 
 > Et tu, Brute?
