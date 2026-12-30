@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Co-led the workshop [Asking "What If?": Hands-on Causal Analysis with pgmpy](https://github.com/ankurankan/scipy_workshop) at SciPy India 2026, IIT Madras.
+I co-led the workshop [Asking "What If?": Hands-on Causal Analysis with pgmpy](https://github.com/ankurankan/scipy_workshop) at SciPy India 2026, IIT Madras!

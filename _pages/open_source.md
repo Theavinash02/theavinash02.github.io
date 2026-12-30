@@ -30,5 +30,5 @@ nav_order: 1
 ## Talks
 
 **Asking "What If?": Hands-on Causal Analysis with pgmpy**<br>
-Workshop at SciPy India 2026, IIT Madras, 19 December 2026. With Ankur Ankan, Aryaman Bahl and Mridul Jain.<br>
+Workshop at SciPy India 2026, IIT Madras, 19 December 2026. With Ankur Ankan and Mridul Jain.<br>
 [Notebooks, case studies and slides](https://github.com/ankurankan/scipy_workshop)
