@@ -3,8 +3,7 @@ layout: page
 permalink: /repositories/
 title: repositories
 description: My GitHub profile, the projects I build and the open-source repositories I contribute to.
-nav: true
-nav_order: 3
+nav: false # listed in the "more" menu, see dropdown.md
 ---
 
 {% if site.data.repositories.github_users %}

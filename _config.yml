@@ -245,7 +245,6 @@ exclude:
   # Remove a line here to bring that page or feature back.
   - _books/the_godfather.md
   - _news/announcement_*.md
-  - _pages/dropdown.md
   - _pages/plugins.md
   - _pages/profiles.md
   - _pages/publications.md

@@ -1,13 +1,15 @@
 ---
 layout: page
-title: submenus
+title: more
 nav: true
-nav_order: 8
+nav_order: 3
+sitemap: false
 dropdown: true
-children:
+children: # each title must match the title of its page, so the menu can highlight the open page
+  - title: repositories
+    permalink: /repositories/
   - title: bookshelf
     permalink: /books/
-  - title: divider
-  - title: blog
-    permalink: /blog/
+  - title: CV
+    permalink: /cv/
 ---
