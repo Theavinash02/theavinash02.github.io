@@ -4,4 +4,15 @@
     &copy; {{ site.time | date: '%Y' }}
     {{ site.first_name }} &middot; Last updated {{ site.time | date: '%B %Y' }}
   </div>
+  {% if page.footer_guy %}
+    <canvas
+      class="footer-guy"
+      width="16"
+      height="25"
+      data-doing="{{ page.footer_guy }}"
+      role="img"
+      aria-label="A pixel-art person sitting on the footer line, {% if page.footer_guy == 'typing' %}typing on a laptop{% else %}reading a book{% endif %}"
+    ></canvas>
+    <script defer src="{{ '/assets/js/footer-guy.js' | relative_url | bust_file_cache }}"></script>
+  {% endif %}
 </footer>

@@ -3,9 +3,12 @@ layout: page
 title: bookshelf
 permalink: /books/
 nav: false # listed in the "more" menu, see dropdown.md
+footer_guy: reading
 ---
 
-> Et tu, Brute? - Julius Caesar (Act 3, Scene 1)
+> Et tu, Brute?
+>
+> William Shakespeare, _Julius Caesar_ (c. 1599), Act 3, Scene 1
 
 ## What I'm reading
 

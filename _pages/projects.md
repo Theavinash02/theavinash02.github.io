@@ -5,6 +5,7 @@ permalink: /projects/
 description: Machine learning projects, and a few things I built for fun.
 nav: true
 nav_order: 2
+footer_guy: typing
 display_categories: [ml, fun]
 horizontal: false
 ---

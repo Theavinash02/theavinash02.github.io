@@ -101,9 +101,54 @@ h3,
 }
 
 footer.sticky-bottom {
+  position: relative;
   padding: 28px 0;
   color: var(--global-text-color-light);
   font-size: 0.8rem;
+}
+
+/* The "more" menu: a snug box that opens under its own link. On phones the theme's full-width box stays. */
+.navbar .nav-item.dropdown.show > .nav-link {
+  color: var(--global-theme-color);
+}
+
+.navbar .dropdown-item {
+  border-radius: 0;
+}
+
+.navbar .dropdown-divider {
+  margin: 0.4rem 0;
+}
+
+@media (min-width: 576px) {
+  .navbar .dropdown-menu {
+    right: auto;
+    left: 0;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0.4rem 0;
+    text-align: left;
+    white-space: nowrap;
+  }
+}
+
+/* The small guy who sits on the footer line. His size is a multiple of 16 by 25 so the pixels stay square. */
+.footer-guy {
+  position: absolute;
+  top: -52px;
+  right: clamp(84px, 14vw, 210px);
+  width: 48px;
+  height: 75px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+@media (min-width: 576px) {
+  .footer-guy {
+    top: -69px;
+    width: 64px;
+    height: 100px;
+  }
 }
 
 /* Project cards on /projects/ */

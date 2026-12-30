@@ -101,6 +101,12 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+          # Purging can change a stylesheet whose ?v= stays the same, and browsers then keep the old one. Version the purged files instead.
+          for css in _site/assets/css/*.css; do
+            name=$(basename "$css")
+            hash=$(md5sum "$css" | cut -d " " -f 1)
+            find _site -name "*.html" -exec sed -i "s#/assets/css/$name?v=[0-9a-f]*#/assets/css/$name?v=$hash#g" {} +
+          done
           touch _site/.nojekyll # the site is already built, so Pages should serve it as is
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
