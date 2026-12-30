@@ -1,14 +1,13 @@
 github_users:
-  - torvalds
-  - alshedivat
+  - Theavinash02
 
 repo_description_lines_max: 2
 
 github_repos:
-  - alshedivat/al-folio
-  - jekyll/jekyll
-  - twbs/bootstrap
-  - jquery/jquery
-  - FortAwesome/Font-Awesome
-  - mathjax/MathJax
-  - jpswalsh/academicons
+  - Theavinash02/Stock-Sense
+  - Theavinash02/Turbosense
+  - Theavinash02/bitcoin-ransomware-detection
+  - pgmpy/pgmpy
+  - ankurankan/scipy_workshop
+  - Theavinash02/Scotland-Yard
+  - Theavinash02/bookmyshowtracker
