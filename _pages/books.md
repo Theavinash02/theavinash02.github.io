@@ -5,7 +5,7 @@ permalink: /books/
 nav: false # listed in the "more" menu, see dropdown.md
 ---
 
-## Books that I am reading, have read, or will read
+## What I'm reading
 
 <!-- To add a book, copy the figure and change the link, the ISBN and the label. Labels with a color: reading, finished, queued, interested, paused, reread, abandoned -->
 <figure class="cover">
