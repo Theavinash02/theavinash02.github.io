@@ -2,7 +2,8 @@
 layout: page
 permalink: /cv/
 title: CV
-nav: false # listed in the "more" menu, see dropdown.md
+nav: true
+nav_order: 3
 cv_pdf: /assets/rendercv/rendercv_output/Avinash_P_CV.pdf
 ---
 

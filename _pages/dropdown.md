@@ -2,7 +2,7 @@
 layout: page
 title: more
 nav: true
-nav_order: 3
+nav_order: 4
 sitemap: false
 dropdown: true
 children: # each title must match the title of its page, so the menu can highlight the open page
@@ -10,6 +10,4 @@ children: # each title must match the title of its page, so the menu can highlig
     permalink: /repositories/
   - title: bookshelf
     permalink: /books/
-  - title: CV
-    permalink: /cv/
 ---
