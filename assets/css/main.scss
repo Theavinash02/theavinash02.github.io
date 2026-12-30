@@ -106,6 +106,31 @@ footer.sticky-bottom {
   font-size: 0.8rem;
 }
 
+/* The "more" menu: a snug box that opens under its own link. On phones the theme's full-width box stays. */
+.navbar .nav-item.dropdown.show > .nav-link {
+  color: var(--global-theme-color);
+}
+
+.navbar .dropdown-item {
+  border-radius: 0;
+}
+
+.navbar .dropdown-divider {
+  margin: 0.4rem 0;
+}
+
+@media (min-width: 576px) {
+  .navbar .dropdown-menu {
+    right: auto;
+    left: 0;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0.4rem 0;
+    text-align: left;
+    white-space: nowrap;
+  }
+}
+
 /* Project cards on /projects/ */
 .projects h2.category {
   color: var(--global-text-color-light);
