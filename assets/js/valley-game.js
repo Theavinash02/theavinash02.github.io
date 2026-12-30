@@ -51,6 +51,7 @@
   let near = null;
   let room = null;
   let spots = [];
+  let invited = false; /* true once the visitor has taken up the invitation to play */
   const held = new Set();
 
   /* ---------- places ---------- */
@@ -137,6 +138,18 @@
       button.style.left = `${Math.max(half, Math.min(host.clientWidth - half, middle))}px`;
     });
     near = null;
+  };
+
+  /* a speech bubble over the character, so people can tell it is theirs to move */
+  const invite = () => {
+    const bubble = document.createElement("button");
+    bubble.type = "button";
+    bubble.className = "valley-invite";
+    bubble.textContent = window.matchMedia("(hover: none)").matches ? "Tap to explore" : "Click to explore";
+    bubble.style.left = `${me.x * scene.scale}px`;
+    bubble.style.top = `${(me.y - 14) * scene.scale}px`;
+    bubble.addEventListener("click", start);
+    labels.replaceChildren(bubble);
   };
 
   const say = (text) => {
@@ -582,6 +595,7 @@
   const start = () => {
     if (scene.playing) return;
     scene.playing = true;
+    invited = true;
     host.classList.add("is-playing");
     walkButton.textContent = "Stop";
     view.tabIndex = 0;
@@ -636,6 +650,7 @@
     lastW = scene.W;
     if (place !== "valley") room = paintRoom(place);
     if (scene.playing && !fade) hang();
+    if (!invited) invite();
   };
   scene.onBuild = settle;
 

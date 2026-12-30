@@ -181,13 +181,10 @@ footer.sticky-bottom {
   }
 }
 
-.valley-walk {
-  color: var(--global-theme-color);
-  font-weight: 700;
-}
-
-/* Names on the things a visitor can open. valley-game.js puts them in place. */
-.valley-spot {
+/* Names on the things a visitor can open, and the character's speech bubble.
+   valley-game.js puts them in place. */
+.valley-spot,
+.valley-invite {
   position: absolute;
   padding: 1px 8px 2px;
   transform: translate(-50%, -100%);
@@ -204,6 +201,40 @@ footer.sticky-bottom {
   &:hover,
   &.is-near {
     background: #ffd45e;
+  }
+}
+
+.valley-invite {
+  animation: valley-bob 1.6s steps(2, jump-none) infinite alternate;
+
+  /* the tail, as two stacked blocks of pixels */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 9px;
+    height: 6px;
+    margin-left: -4px;
+    background: #26343a;
+  }
+
+  &::after {
+    width: 5px;
+    height: 4px;
+    margin: -1px 0 0 -2px;
+    background: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes valley-bob {
+  to {
+    margin-top: -4px;
   }
 }
 
@@ -255,7 +286,8 @@ body:has(.valley) > .container[role="main"] {
     top: 43px;
   }
 
-  .valley-spot {
+  .valley-spot,
+  .valley-invite {
     padding: 0 5px 1px;
     font-size: 0.95rem;
   }
