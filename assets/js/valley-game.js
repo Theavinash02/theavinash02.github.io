@@ -207,6 +207,16 @@
     goal = null;
     card.querySelector(".valley-card-body").replaceChildren(template.content.cloneNode(true));
     card.showModal();
+    placeCard();
+  };
+
+  /* in the middle of the valley, so it doesn't cover the page's own heading */
+  const placeCard = () => {
+    if (!card.open) return;
+    const box = view.getBoundingClientRect();
+    const middle = box.top + (box.height - card.offsetHeight) / 2;
+    const lowest = window.innerHeight - card.offsetHeight - 8;
+    card.style.top = `${Math.max(8, Math.min(lowest, Math.max(box.top + 8, middle)))}px`;
   };
 
   /* ---------- walking ---------- */
@@ -653,6 +663,7 @@
     if (!invited) invite();
   };
   scene.onBuild = settle;
+  window.addEventListener("resize", placeCard);
 
   scene.onClick = (x, y) => {
     const inside = ([left, top, w, h]) => x >= left && x < left + w && y >= top && y < top + h;

@@ -239,8 +239,9 @@ footer.sticky-bottom {
 }
 
 .valley-card {
-  width: min(30rem, calc(100vw - 2rem));
-  padding: 1.5rem;
+  width: min(34rem, calc(100vw - 2rem));
+  margin: 0 auto; /* valley-game.js sets the top */
+  padding: 1.25rem 1.5rem;
   border: 3px solid var(--global-text-color);
   border-radius: 0;
   background: var(--global-bg-color);
@@ -251,8 +252,12 @@ footer.sticky-bottom {
   }
 
   h2 {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.25rem;
     font-size: 2rem;
+  }
+
+  p {
+    margin-bottom: 0.75rem;
   }
 }
 
