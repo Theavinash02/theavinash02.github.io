@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Released [StockSense](https://github.com/Theavinash02/Stock-Sense), an LLM agent that flags retail stock-outs and suggests orders.
+I released [StockSense](https://github.com/Theavinash02/Stock-Sense), an LLM agent that flags retail stock-outs and suggests orders.
