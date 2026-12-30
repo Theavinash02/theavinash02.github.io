@@ -15,7 +15,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: Avinash P, machine learning, causal inference, pgmpy, LLM agents, time series, Python # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: 📈 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: 🌱 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
 
 url: https://theavinash02.github.io # the base hostname & protocol for your site
@@ -95,7 +95,7 @@ al_folio:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: true
 socials_in_search: true
 posts_in_search: true
@@ -281,6 +281,12 @@ exclude:
   - assets/plotly/
   - assets/rendercv/rendercv_output/Albert_Einstein_CV.pdf
   - assets/video/
+  # Projects not shown on the site. Remove a line to bring one back.
+  - _news/2026-11-10-ransomware-demo.md
+  - _projects/3_bitcoin_ransomware.md
+  - _projects/4_scotland_yard.md
+  - assets/img/ransomware_pr_curves.png
+  - assets/img/scotland_yard.jpg
 keep_files:
   - CNAME
   - .nojekyll
@@ -576,7 +582,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css?family=Nunito:400,400i,600,700,700i|Jersey+15|Material+Icons&display=swap"
   highlightjs:
     integrity:
       css:

@@ -13,56 +13,80 @@ cv:
       username: Theavinash02
 
   sections:
-    Summary:
-      - bullet: Software analyst in fintech. Builds machine learning and LLM agent projects in Python and contributes to pgmpy, an open-source library for causal inference.
-
-    Open Source Projects:
-      - name: pgmpy
-        start_date: 2025-12
-        end_date: present
-        summary: Python library for causal inference and probabilistic graphical models
-        highlights:
-          - Implemented the SortnRegress causal discovery algorithm ([#3393](https://github.com/pgmpy/pgmpy/pull/3393))
-          - Added pairwise causal discovery on the Tübingen dataset ([#2627](https://github.com/pgmpy/pgmpy/pull/2627))
-          - Built the dataset loader and updated the Dataset API ([#2347](https://github.com/pgmpy/pgmpy/pull/2347), [#2515](https://github.com/pgmpy/pgmpy/pull/2515))
-          - Built the example model loader ([#2571](https://github.com/pgmpy/pgmpy/pull/2571))
-          - Working on a time-series CoreGraph ([#3667](https://github.com/pgmpy/pgmpy/pull/3667), [proposal](https://github.com/pgmpy/enhancement_proposals/pull/21))
-
-    Projects:
-      - name: StockSense
-        date: 2026-12
-        summary: LLM agent that flags retail stock-outs and suggests orders. [Code](https://github.com/Theavinash02/Stock-Sense)
-        highlights:
-          - Built with LangGraph, Gemini, LightGBM and FastAPI on Walmart's M5 data
-          - LightGBM forecast beat a 28-day moving average in all six test periods
-          - Flagged all 50 test scenarios correctly; all 35 orders followed supplier rules
-      - name: Turbosense
-        date: 2026-11
-        summary: Predicts the remaining useful life of jet engines. [Demo](https://huggingface.co/spaces/theavinash02/turbosense), [code](https://github.com/Theavinash02/Turbosense)
-        highlights:
-          - LSTM reached a test RMSE of 14.3 to 14.7 cycles on all four NASA C-MAPSS subsets, against 15.8 to 18.0 for LightGBM
-          - Health monitor caught every held-out engine, a median of 64+ cycles early
-      - name: Bitcoin Ransomware Detection
-        date: 2026-11
-        summary: Final year project, rebuilt with a time-based evaluation. [Demo](https://huggingface.co/spaces/theavinash02/bitcoin-ransomware-detector), [code](https://github.com/Theavinash02/bitcoin-ransomware-detection)
-        highlights:
-          - Showed that a model with 98.65% accuracy on a random split ranks future ransomware only slightly better than chance
-          - Tested on unseen ransomware families and on an outside dataset
-
-    Talks:
-      - bullet: 'Co-led the workshop [Asking "What If?": Hands-on Causal Analysis with pgmpy](https://github.com/ankurankan/scipy_workshop), SciPy India 2026, IIT Madras, December 2026'
-
     Education:
-      - institution: Anna University
+      - institution: Saranathan College of Engineering, Anna University
         area: Information Technology
         degree: B.Tech
         studyType: B.Tech
-        date: 2024
+        location: Trichy, India
+        start_date: 2020-05
+        end_date: 2024-05
+        highlights:
+          - "Grade: 8.19/10"
+          - "Coursework: Engineering Mathematics I and II, Probability and Statistics, Discrete Mathematics, Algebra and Number Theory, Machine Learning, Data Structures, Design and Analysis of Algorithms"
 
-    Technical Skills:
-      - label: Machine learning and data
-        details: Python, PyTorch, scikit-learn, LightGBM, pandas, NumPy
-      - label: LLMs and agents
-        details: LangGraph, Gemini, Model Context Protocol (MCP)
-      - label: Apps and deployment
-        details: FastAPI, Streamlit, SQLite, Docker, GitHub Actions
+    Open Source Projects:
+      - name: pgmpy
+        start_date: 2025-09
+        end_date: present
+        summary: Contributor. Python library for causal inference and probabilistic graphical models.
+        highlights:
+          - Implemented the SortnRegress causal discovery algorithm and the varsortability measure (Reisach et al., 2021), which shows when a simulated benchmark is easy to score well on, merged in [#3393](https://github.com/pgmpy/pgmpy/pull/3393)
+          - "Designing a time-series causal graph API through an enhancement proposal ([proposal #21](https://github.com/pgmpy/enhancement_proposals/pull/21)) and implementation ([#3667](https://github.com/pgmpy/pgmpy/pull/3667)), in progress"
+          - Built the registry for datasets and example models, with automatic discovery in place of a manual list ([#2347](https://github.com/pgmpy/pgmpy/pull/2347), [#2515](https://github.com/pgmpy/pgmpy/pull/2515), [#2571](https://github.com/pgmpy/pgmpy/pull/2571))
+          - Added the Tübingen cause-effect pairs, a standard benchmark for pairwise causal discovery ([#2627](https://github.com/pgmpy/pgmpy/pull/2627))
+          - Fixed DiscreteBayesianNetwork.copy(), which dropped variable roles ([#3410](https://github.com/pgmpy/pgmpy/pull/3410))
+          - Among the top 13 contributors to the v1.1.0 release ([release notes](https://github.com/pgmpy/pgmpy/discussions/3270))
+
+    Talks:
+      - bullet: Hands-on workshop on pgmpy, co-led with Mridul Jain, at SciPy India 2026, IIT Madras, December 2026. [Notebooks and slides](https://github.com/ankurankan/scipy_workshop)
+
+    Projects:
+      - name: Turbosense
+        date: 2026
+        summary: Remaining useful life of jet engines. [GitHub](https://github.com/Theavinash02/Turbosense), [live demo](https://huggingface.co/spaces/theavinash02/turbosense)
+        highlights:
+          - "Trained a PyTorch LSTM on NASA C-MAPSS sensor data: 14.3 to 14.7 cycles RMSE on all four subsets, against 15.8 to 18.0 for LightGBM"
+          - Split data by engine to prevent leakage; per-condition normalization cut FD004 RMSE from 19.3 to 14.5
+          - Added a health monitor based on Mahalanobis distance that alarmed on every held-out engine, a median of 64 to 77 cycles before failure
+      - name: StockSense
+        date: 2026
+        summary: AI agent for retail stock-outs. [GitHub](https://github.com/Theavinash02/Stock-Sense)
+        highlights:
+          - Built a LangGraph agent that uses the Gemini API with tool calling and RAG over supplier policies; in 50 simulated scenarios, all 35 at-risk items got orders that met supplier rules
+          - Trained a LightGBM demand forecast on Walmart M5 sales, cutting RMSE by about 5% against a 28-day moving average over six backtest periods
+          - Served it through FastAPI, Streamlit and an MCP server, with 35 automated tests, Docker and CI
+
+    Experience:
+      - company: Fern Software
+        position: Software Analyst
+        location: Trichy, India
+        start_date: 2024-09
+        end_date: present
+        highlights:
+          - Built a Gemini Gem that drafts specification documents and GitHub cases, used daily by the business analysts
+          - Work on Abacus, a core banking product covering lending, savings, payroll, reconciliation, KYC and settlement
+          - Write SQL Server queries to analyze table data and find the mismatches behind reported issues
+          - Perform Level 1 and Level 2 root cause analysis on production issues with development and QA
+          - Implemented data fixes using SQL scripts, and supported patch releases and 3 client go-lives
+
+    Technical Proficiency:
+      - label: Languages
+        details: Python, SQL
+      - label: Causal Inference
+        details: pgmpy, skbase, Causal Discovery, Bayesian Networks, Probabilistic Graphical Models
+      - label: Machine Learning
+        details: PyTorch, scikit-learn, LightGBM, Pandas, NumPy, SciPy, PySpark (basics)
+      - label: LLMs & Agents
+        details: LangGraph, LangChain, Gemini API, RAG, Embeddings, Tool Calling, Model Context Protocol (MCP)
+      - label: Analytical Methods
+        details: Time Series Forecasting, Backtesting, Anomaly Detection, Integer Programming
+      - label: Backend & Data
+        details: FastAPI, REST APIs, Pydantic, Streamlit, Gradio, SQL Server, SQLite
+      - label: Tools
+        details: Git/GitHub, GitHub Actions CI, Docker, pytest, Hugging Face Spaces, Kafka (basics)
+
+# RenderCV only reads the design file when it is named here.
+settings:
+  render_command:
+    design: ../assets/rendercv/design.yaml

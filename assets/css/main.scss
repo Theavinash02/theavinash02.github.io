@@ -1,0 +1,306 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{site.max_width | default: "930px"}}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/*******************************************************************************
+ * Site look: a quiet pixel valley. Lake teal and paper by day, dusk indigo and
+ * lamplight by night. Everything above this line matches the al_folio_core file.
+ ******************************************************************************/
+
+:root {
+  --global-bg-color: #fbfdf8;
+  --global-text-color: #26343a;
+  --global-text-color-light: #5f7076;
+  --global-theme-color: #1f7488;
+  --global-hover-color: #1f7488;
+  --global-code-bg-color: #e8f2ee;
+  --global-card-bg-color: #ffffff;
+  --global-divider-color: #dce7df;
+  --valley-height: 312px;
+  --valley-sky: linear-gradient(#4d9fdc, #d2ecf3 60%, #63b058 80%, var(--global-bg-color));
+  --pixel-font: "Jersey 15", "Nunito", sans-serif;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #12172e;
+  --global-text-color: #dbe0f2;
+  --global-text-color-light: #9aa3c4;
+  --global-theme-color: #8fd3c8;
+  --global-hover-color: #8fd3c8;
+  --global-hover-text-color: #12172e;
+  --global-code-bg-color: #1f2747;
+  --global-card-bg-color: #1a2140;
+  --global-divider-color: #2b3459;
+  --valley-sky: linear-gradient(#10163a, #655c9a 60%, #245050 80%, var(--global-bg-color));
+}
+
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand.title {
+  font-family: var(--pixel-font);
+  font-weight: 400; /* the pixel face has one weight; a faked bold blurs it */
+}
+
+.post-title,
+.navbar-brand.title .font-weight-bold,
+.post-title .font-weight-bold {
+  font-weight: 400;
+}
+
+.post-title {
+  font-size: 3.25rem;
+  line-height: 1;
+}
+
+.navbar-brand.title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+footer.sticky-bottom {
+  padding: 28px 0;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+}
+
+/* Project cards on /projects/ */
+.projects h2.category {
+  color: var(--global-text-color-light);
+}
+
+.projects .card {
+  overflow: hidden;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+}
+
+.projects .card-title {
+  font-size: 1.7rem;
+}
+
+.projects .card-img-top,
+.quest-thumb img {
+  image-rendering: pixelated;
+}
+
+/* The valley. It sits above the page content, so the content moves down for it. */
+.valley {
+  position: absolute;
+  top: 57px;
+  left: 0;
+  width: 100%;
+  height: var(--valley-height);
+
+  canvas {
+    display: block;
+    cursor: pointer;
+    image-rendering: pixelated;
+  }
+}
+
+.valley-view {
+  height: 100%;
+  overflow: hidden;
+  background: var(--valley-sky);
+
+  &:has(canvas[style]) {
+    background: none;
+  }
+}
+
+.valley-bar {
+  max-width: 930px;
+  margin: 6px auto 0;
+  padding: 0 15px;
+  text-align: right;
+}
+
+.valley-plant {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+  }
+}
+
+body:has(.valley) > .container[role="main"] {
+  padding-top: var(--valley-height); /* .mt-5 is !important, so padding makes the room */
+}
+
+@media (min-width: 1901px) {
+  :root {
+    --valley-height: 416px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  :root {
+    --valley-height: 208px;
+  }
+
+  .valley {
+    top: 43px;
+  }
+}
+
+/* Homepage */
+.home {
+  h2 {
+    margin: 2.75rem 0 1rem;
+    font-size: 2.2rem;
+  }
+}
+
+.profile figure {
+  position: relative;
+  margin-top: 26px;
+}
+
+.profile img {
+  border-radius: 8px;
+}
+
+.nap-cat {
+  position: absolute;
+  top: -51px;
+  right: 14px;
+  width: 90px;
+  height: 78px;
+  image-rendering: pixelated;
+}
+
+.bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 1.75rem 0 0;
+  font-weight: 700;
+}
+
+.home-news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  time {
+    color: var(--global-text-color-light);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.quest {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.7rem;
+  }
+
+  h3 a {
+    color: var(--global-text-color);
+  }
+
+  p {
+    margin: 0 0 0.4rem;
+  }
+}
+
+.quest-thumb {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+}
+
+.quest-links a {
+  margin-right: 1.25rem;
+  font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+  .profile figure {
+    max-width: 260px;
+  }
+
+  .quest {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .home-news li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -5,3 +5,10 @@ design:
     size: a4
     show_footer: false
     show_top_note: false
+  header:
+    connections:
+      show_icons: false
+      display_urls_instead_of_usernames: true
+      separator: "|"
+  sections:
+    show_time_spans_in: []

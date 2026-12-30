@@ -3,6 +3,9 @@ layout: page
 title: Turbosense
 permalink: /projects/turbosense/
 description: Predicts how many flight cycles a jet engine has left before failure, and raises an alarm when it drifts from its own healthy state.
+img: assets/img/projects/turbosense.png
+home_order: 2
+demo: https://huggingface.co/spaces/theavinash02/turbosense
 importance: 2
 category: ml
 github: https://github.com/Theavinash02/Turbosense
