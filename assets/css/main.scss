@@ -137,6 +137,7 @@ footer.sticky-bottom {
 }
 
 .valley-view {
+  position: relative;
   height: 100%;
   overflow: hidden;
   background: var(--valley-sky);
@@ -147,24 +148,92 @@ footer.sticky-bottom {
 }
 
 .valley-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1.25rem;
   max-width: 930px;
   margin: 6px auto 0;
   padding: 0 15px;
-  text-align: right;
+  font-size: 0.9rem;
 }
 
-.valley-plant {
+.valley-hint {
+  margin: 0 auto 0 0;
+  padding: 4px 0;
+  line-height: 1.4;
+  color: var(--global-text-color-light);
+}
+
+.valley-walk,
+.valley-plant,
+.valley-close {
+  flex-shrink: 0;
   padding: 4px 0;
   border: 0;
   background: none;
   color: var(--global-text-color-light);
-  font-size: 0.9rem;
   cursor: pointer;
 
   &:hover {
     color: var(--global-theme-color);
     text-decoration: underline;
   }
+}
+
+.valley-walk {
+  color: var(--global-theme-color);
+  font-weight: 700;
+}
+
+/* Names on the things a visitor can open. valley-game.js puts them in place. */
+.valley-spot {
+  position: absolute;
+  padding: 1px 8px 2px;
+  transform: translate(-50%, -100%);
+  border: 2px solid #26343a;
+  border-radius: 0;
+  background: #fff8e4;
+  color: #26343a;
+  font-family: var(--pixel-font);
+  font-size: 1.1rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &.is-near {
+    background: #ffd45e;
+  }
+}
+
+.valley-card {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 3px solid var(--global-text-color);
+  border-radius: 0;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+
+  &::backdrop {
+    background: rgba(18, 23, 46, 0.45);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+  }
+}
+
+.valley-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-weight: 700;
+}
+
+#about-me {
+  scroll-margin-top: 90px;
 }
 
 body:has(.valley) > .container[role="main"] {
@@ -184,6 +253,11 @@ body:has(.valley) > .container[role="main"] {
 
   .valley {
     top: 43px;
+  }
+
+  .valley-spot {
+    padding: 0 5px 1px;
+    font-size: 0.95rem;
   }
 }
 

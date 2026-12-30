@@ -6,6 +6,7 @@ description: Predicts how many flight cycles a jet engine has left before failur
 importance: 2
 category: ml
 github: https://github.com/Theavinash02/Turbosense
+demo: https://huggingface.co/spaces/theavinash02/turbosense
 ---
 
 [Live demo](https://huggingface.co/spaces/theavinash02/turbosense) · [Code](https://github.com/Theavinash02/Turbosense) · PyTorch, LightGBM, FastAPI, Gradio
