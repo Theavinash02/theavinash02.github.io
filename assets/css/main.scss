@@ -248,6 +248,12 @@ body:has(.valley) > .container[role="main"] {
   }
 }
 
+/* The MapMyVisitors globe draws itself 200px square inside this box */
+.visitor-globe {
+  width: 200px;
+  margin: 2.5rem auto 0;
+}
+
 .quest {
   display: grid;
   grid-template-columns: 220px 1fr;
