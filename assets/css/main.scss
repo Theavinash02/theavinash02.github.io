@@ -248,10 +248,25 @@ body:has(.valley) > .container[role="main"] {
   }
 }
 
-/* The MapMyVisitors globe draws itself 200px square inside this box */
+/* The homepage list scrolls inside this box, so more news doesn't make the page longer.
+   /news/ shows the same list in full. */
+.news-scroll {
+  max-height: 22rem;
+  overflow-y: auto;
+  padding-right: 1rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  scrollbar-width: thin;
+  scrollbar-color: var(--global-theme-color) var(--global-divider-color);
+}
+
+/* The MapMyVisitors globe, from _pages/visitor_globe.html */
 .visitor-globe {
-  width: 200px;
-  margin: 2.5rem auto 0;
+  display: block;
+  width: 240px;
+  height: 244px;
+  margin: 1.5rem auto 0;
+  border: 0;
+  color-scheme: light; /* matches the framed page, so its background stays see-through at night */
 }
 
 .quest {

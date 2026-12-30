@@ -56,16 +56,16 @@ I studied Information Technology (B.Tech) at Anna University. I love games, so t
 {% endfor %}
 
 <h2 id="news">News</h2>
+<div class="news-scroll" role="region" aria-labelledby="news" tabindex="0">
 <ul class="home-news">
 {% assign home_news = site.news | reverse %}
 {% for item in home_news %}
   <li><time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time><div>{{ item.content }}</div></li>
 {% endfor %}
 </ul>
-
-<div class="visitor-globe">
-<script id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=qv93XtoEYxRX3i423Cjd6V7Ao5x3bca1PkMsEWQzIS0"></script>
 </div>
+
+<iframe class="visitor-globe" src="{{ '/visitor-globe/' | relative_url }}" title="Globe showing where visitors come from" sandbox="allow-scripts allow-top-navigation-by-user-activation"></iframe>
 </div>
 
 <div class="valley">
