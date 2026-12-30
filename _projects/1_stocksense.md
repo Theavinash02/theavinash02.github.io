@@ -3,8 +3,6 @@ layout: page
 title: StockSense
 permalink: /projects/stocksense/
 description: LLM agent that checks a store's stock, forecasts demand, flags items likely to run out and recommends how much to order.
-img: assets/img/projects/stocksense.png
-home_order: 1
 importance: 1
 category: ml
 github: https://github.com/Theavinash02/Stock-Sense

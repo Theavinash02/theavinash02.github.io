@@ -3,8 +3,6 @@ layout: page
 title: BMS Tracker
 permalink: /projects/bms-tracker/
 description: Android app that rings an alarm the moment BookMyShow opens bookings for a movie at the theaters and dates you picked.
-img: assets/img/projects/bms_tracker.png
-home_order: 3
 importance: 2
 category: fun
 github: https://github.com/Theavinash02/bookmyshowtracker

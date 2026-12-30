@@ -39,22 +39,6 @@ I studied Information Technology (B.Tech) at Anna University. I love games, so t
 </p>
 
 <div class="home">
-<h2 id="projects">Projects</h2>
-{% assign home_projects = site.projects | sort: "home_order" %}
-{% for project in home_projects %}
-<div class="quest">
-  <a class="quest-thumb" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ project.img | relative_url }}" alt="" width="640" height="400" loading="lazy"></a>
-  <div>
-    <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-    <p>{{ project.description }}</p>
-    <div class="quest-links">
-      {% if project.demo %}<a href="{{ project.demo }}">Try the demo</a>{% endif %}
-      <a href="{{ project.github }}">Code</a>
-    </div>
-  </div>
-</div>
-{% endfor %}
-
 <h2 id="news">News</h2>
 <div class="news-scroll" role="region" aria-labelledby="news" tabindex="0">
 <ul class="home-news">
