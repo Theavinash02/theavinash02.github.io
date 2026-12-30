@@ -1,14 +1,7 @@
 name: Render a CV
+# Manual only: the published PDF is Avinash's own file, and running this replaces it
+# with one built from _data/cv.yml.
 on:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      - "_data/cv.yml"
-      - "assets/rendercv/design.yaml"
-      - "assets/rendercv/locale.yaml"
-      - "assets/rendercv/settings.yaml"
   workflow_call:
   workflow_dispatch:
 permissions:

@@ -1,5 +1,5 @@
-# Shown on the /cv/ page. The "Render a CV" workflow also turns this file into
-# assets/rendercv/rendercv_output/Avinash_P_CV.pdf when it changes on main.
+# Not shown on the site: the /cv/ page uses Avinash's own PDF. The manual "Render a CV"
+# workflow can build a PDF from this file, which replaces that one.
 cv:
   name: Avinash P
   headline: Software Analyst

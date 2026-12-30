@@ -304,3 +304,31 @@ body:has(.valley) > .container[role="main"] {
     gap: 0;
   }
 }
+
+/* CV page: the PDF as a sheet of paper, with its links laid over the picture */
+.cv-download {
+  font-weight: 700;
+}
+
+.cv-sheet {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  background: #ffffff;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  a {
+    position: absolute;
+    border-radius: 3px;
+  }
+
+  a:hover {
+    background: rgba(31, 116, 136, 0.15);
+  }
+}
