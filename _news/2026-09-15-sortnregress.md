@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I implemented the `SortnRegress` causal discovery algorithm, and it's [merged into pgmpy](https://github.com/pgmpy/pgmpy/pull/3393)! 🎉
+Implemented the `SortnRegress` causal discovery algorithm, now [merged into pgmpy](https://github.com/pgmpy/pgmpy/pull/3393)! 🎉

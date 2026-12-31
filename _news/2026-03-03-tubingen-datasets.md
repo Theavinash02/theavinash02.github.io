@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I updated the [Tübingen datasets](https://github.com/pgmpy/example_datasets/pull/6) in pgmpy's example datasets repository, and it got merged.
+Updated the [Tübingen datasets](https://github.com/pgmpy/example_datasets/pull/6) in pgmpy's example datasets repository, now merged.

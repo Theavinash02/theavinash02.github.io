@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I put my [Turbosense demo](https://huggingface.co/spaces/theavinash02/turbosense) live on Hugging Face! It predicts the remaining useful life of jet engines.
+Launched the [Turbosense demo](https://huggingface.co/spaces/theavinash02/turbosense) on Hugging Face! It predicts the remaining useful life of jet engines.

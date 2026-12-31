@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-My update to pgmpy's [Dataset API](https://github.com/pgmpy/pgmpy/pull/2515) got merged.
+Updated pgmpy's [Dataset API](https://github.com/pgmpy/pgmpy/pull/2515), now merged.
