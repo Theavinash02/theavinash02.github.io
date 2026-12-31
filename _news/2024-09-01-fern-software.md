@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I joined Fern Software as a Software Analyst!
+Joined Fern Software as a Software Analyst!

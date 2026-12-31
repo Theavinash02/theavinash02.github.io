@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-My first pull request to pgmpy got merged! I built the [dataset loader](https://github.com/pgmpy/pgmpy/pull/2347). 🎉
+First pull request merged into pgmpy: the [dataset loader](https://github.com/pgmpy/pgmpy/pull/2347)! 🎉

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I built the [example model loader](https://github.com/pgmpy/pgmpy/pull/2571) for pgmpy, and it's now merged!
+Built the [example model loader](https://github.com/pgmpy/pgmpy/pull/2571) for pgmpy, now merged!
